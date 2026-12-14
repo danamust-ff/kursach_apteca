@@ -11,7 +11,7 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="25"/>
-            <RowDefinition Height="50"/>
+            <RowDefinition Height="60"/>
             <RowDefinition Height="8"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="10"/>
@@ -19,9 +19,9 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="255"/>
+         
         </Grid.ColumnDefinitions>
-        <Border Grid.Row="3" Grid.Column="2" VerticalAlignment="Bottom" HorizontalAlignment="Center" Background="White" CornerRadius="10"  Padding="15,5"  Margin="5">
+        <Border Grid.Row="1" Grid.Column="1" VerticalAlignment="Bottom" HorizontalAlignment="Center" Background="White" CornerRadius="10"  Padding="15,5"  Margin="5">
             <Border.Effect>
                 <DropShadowEffect Color="Black" Opacity="0.1" BlurRadius="10" ShadowDepth="2"/>
             </Border.Effect>
@@ -62,64 +62,7 @@
             </Grid>
         </StackPanel>
 
-        <Grid Grid.Column="2" Grid.RowSpan="4" HorizontalAlignment="Center" Margin="10,0,0,0">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="150" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-
-            <TextBlock Grid.Row="0" Text="Корзина" FontSize="25" />
-            <ListBox Grid.Row="1" ItemsSource="{Binding CartItems, RelativeSource={RelativeSource AncestorType=Page}}" BorderBrush="#D0D0D0">
-                <ListBox.ItemTemplate>
-                    <DataTemplate>
-                        <StackPanel Margin="2">
-                            <DockPanel>
-                                <Button Content="×" Click="RemoveFromCart_Click" Tag="{Binding}" DockPanel.Dock="Right" Width="22" Height="22" />
-                                <TextBlock Text="{Binding Drug.Name}" TextWrapping="Wrap" FontWeight="Bold" Width="135" />
-                            </DockPanel>
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="Кол-во:" VerticalAlignment="Center" />
-                                <TextBox Text="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}" TextChanged="CartQuantity_TextChanged" Width="45" Margin="5,0,0,0" />
-                            </StackPanel>
-                            <StackPanel DataContext="{Binding}" Margin="0,2,0,0">
-                                <StackPanel.Style>
-                                    <Style TargetType="StackPanel">
-                                        <Setter Property="Visibility" Value="Collapsed" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Drug.IsPrescription}" Value="True">
-                                                <Setter Property="Visibility" Value="Visible" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </StackPanel.Style>
-                                <TextBlock Text="Рецептурный товар — продажа только по рецепту" Foreground="#B00020" TextWrapping="Wrap" FontWeight="Bold" />
-                                <TextBlock Text="ФИО врача, выдавшего рецепт:" FontSize="11" Margin="0,2,0,0" />
-                                <TextBox Text="{Binding DoctorName, UpdateSourceTrigger=PropertyChanged}" ToolTip="ФИО врача, выдавшего рецепт" Margin="0,1,0,0" />
-                                <TextBlock Text="Дата выдачи рецепта:" FontSize="11" Margin="0,2,0,0" />
-                                <DatePicker SelectedDate="{Binding IssueDate, UpdateSourceTrigger=PropertyChanged}" ToolTip="Дата выдачи рецепта" Margin="0,1,0,0" />
-                            </StackPanel>
-                        </StackPanel>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
-
-            <TextBlock Grid.Row="2" Text="Телефон клиента" Margin="0,5,0,0" />
-            <TextBox Grid.Row="3" x:Name="TBCustomerPhone" TextChanged="TBCustomerPhone_TextChanged" />
-            <TextBlock Grid.Row="4" x:Name="CustomerStatus" Text="Введите телефон клиента" TextWrapping="Wrap" Foreground="#6A1B9A" />
-
-            <TextBlock Grid.Row="5" Text="Продавец" Margin="0,5,0,0" />
-            <ComboBox Grid.Row="6" x:Name="CBSeller" DisplayMemberPath="FullName" SelectedValuePath="SellerID" />
-            <TextBlock Grid.Row="7" Text="После оплаты данные попадут в продажи" TextWrapping="Wrap" Foreground="Gray" Margin="0,5,0,0" />
-            <Button Grid.Row="8" Content="Оплатить" Click="Pay_Click" Margin="0,8,0,0" Height="32" Background="#6A1B9A" Foreground="White" />
-        </Grid>
-
+        
         
 
     

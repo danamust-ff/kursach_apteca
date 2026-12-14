@@ -47,6 +47,9 @@
     <Compile Include="BestBeforDatePage.xaml.cs">
       <DependentUpon>BestBeforDatePage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="lalaWindow.xaml.cs">
+      <DependentUpon>lalaWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Manager.cs" />
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
@@ -117,6 +120,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="BestBeforDatePage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="lalaWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
